@@ -65,3 +65,4 @@ if __name__ == "__main__":
 
     model_trainer = ModelTrainer()
     r2_score = model_trainer.initiate_model_trainer(train_arr, test_arr)
+    print(f"Model report: {r2_score}")

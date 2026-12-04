@@ -42,7 +42,40 @@ class ModelTrainer:
                 'AdaBoost Regressor': AdaBoostRegressor()
             }
 
-            model_report: dict = evaluate_models(X_train, y_train, X_test, y_test, models)
+            param = {
+                
+                'Random Forest': {
+                    'n_estimators': [50, 100, 200],
+                    'max_depth': [None, 5, 10],
+                    'min_samples_split': [2, 5, 10]
+                },
+                'Decision Tree': {
+                                    'max_depth': [3, 5, 7],
+                                    'min_samples_split': [2, 5, 10]
+                                },
+                'Gradient Boosting': {
+                    'learning_rate': [0.01, 0.1, 0.2],
+                    'n_estimators': [100, 200, 300],
+                    'max_depth': [3, 5, 7]
+                },
+                'Linear regression': {},
+                'XGBregressor': {
+                    'learning_rate': [0.01, 0.1, 0.2],
+                    'n_estimators': [100, 200, 300],
+                    'max_depth': [3, 5, 7]
+                },
+                'CatBoosting Regressor': {
+                    'iterations': [100, 200, 300],
+                    'depth': [3, 5, 7]
+                },
+                'AdaBoost Regressor': {
+                    'n_estimators': [50, 100, 200],
+                    'learning_rate': [0.01, 0.1, 0.2]
+                }
+
+            }
+
+            model_report: dict = evaluate_models(X_train, y_train, X_test, y_test, models, param)
 
             best_model_score = max(sorted(model_report.values()))
             best_model_name = list(model_report.keys())[
